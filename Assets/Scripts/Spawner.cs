@@ -3,26 +3,26 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
-    [SerializeField] private GameObject[] _spawnPoints;
+    [SerializeField] private Transform[] _spawnPoints;
 
     private float _timeOfWaiting = 2f;
 
-    private Pool<Prefab> _prefabPool;
-    private Coroutine _counter;
+    private Pool<Enemy> _prefabPool;
+    private Coroutine _coroutine;
 
     private void Awake()
     {
-        _prefabPool = new Pool<Prefab>(GetAction, ReturnAction);
+        _prefabPool = new Pool<Enemy>(SetActivePrefab, TurnOffPrefab);
     }
 
     private void Start()
     {
-        _counter = StartCoroutine(WaitOfAppeal());
+        _coroutine = StartCoroutine(SpawnWithDelay());
     }
 
     private void OnDisable()
     {
-        StopCoroutine(_counter);
+        StopCoroutine(_coroutine);
     }
 
     private void Spawn()
@@ -31,19 +31,19 @@ public class Spawner : MonoBehaviour
         {
             if(_spawnPoints[i].TryGetComponent<SpawnPoint>(out SpawnPoint component))
             {
-                Prefab tempPrefab = component.Prefab;
+                Enemy tempPrefab = component.Prefab;
                 string prefabName = tempPrefab.name;
 
-                Prefab prefab = _prefabPool.Get(prefabName);
+                Enemy prefab = _prefabPool.Get(prefabName);
 
                 if (prefab == null)
                 {
                     prefab = Instantiate(tempPrefab);
                 }
 
-                prefab.transform.position = _spawnPoints[i].transform.position;
-                GetAction(prefab);
-                prefab.LifeIsEnd += ReturnPrefab;
+                prefab.transform.position = _spawnPoints[i].position;
+                SetActivePrefab(prefab);
+                prefab.Encountered += ReturnPrefabInPool;
                 prefab.SetTarget(GetTargetPosition(i));
             }
         }
@@ -56,13 +56,13 @@ public class Spawner : MonoBehaviour
         return component.TargetPosition;
     }
 
-    private void ReturnAction(Prefab capsule)
+    private void TurnOffPrefab(Enemy capsule)
     {
-        capsule.LifeIsEnd -= ReturnPrefab;
+        capsule.Encountered -= ReturnPrefabInPool;
         capsule.gameObject.SetActive(false);
     }
 
-    private IEnumerator WaitOfAppeal()
+    private IEnumerator SpawnWithDelay()
     {
         WaitForSeconds _waitForSeconds = new WaitForSeconds(_timeOfWaiting);
 
@@ -73,12 +73,12 @@ public class Spawner : MonoBehaviour
         }
     }
 
-    private void ReturnPrefab(Prefab prefab)
+    private void ReturnPrefabInPool(Enemy prefab)
     {
         string prefabName = prefab.name.Replace("(Clone)", "").Trim(); 
-        ReturnAction(prefab);
+        TurnOffPrefab(prefab);
         _prefabPool.Return(prefab, prefabName);
     }
 
-    private void GetAction(Prefab prefab) => prefab.gameObject.SetActive(true);
+    private void SetActivePrefab(Enemy prefab) => prefab.gameObject.SetActive(true);
 }

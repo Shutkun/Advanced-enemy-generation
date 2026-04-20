@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class SpawnPoint : MonoBehaviour
 {
-    [SerializeField] private Prefab _prefab;
-    [SerializeField] private Transform _target;
+    [SerializeField] private Enemy _prefab;
+    [field: SerializeField] public Transform TargetPosition { get; private set; }
 
-    public Transform TargetPosition { get { return _target; } }
-    public Prefab Prefab { get { return _prefab; } }
+
+    public Enemy Prefab { get { return _prefab; } }
 }

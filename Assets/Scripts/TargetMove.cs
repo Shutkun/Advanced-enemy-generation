@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Target : MonoBehaviour
+public class TargetMove : MonoBehaviour
 {
     [SerializeField] private Transform[] _wayPoint;
     [SerializeField] private float _speed;
@@ -9,12 +9,16 @@ public class Target : MonoBehaviour
 
     private void Update()
     {
-        if (transform.position == _wayPoint[_currentWaypoint].position)
-        {
-            _currentWaypoint = (_currentWaypoint +1 ) % _wayPoint.Length;
-        }
-
-        transform.position = Vector3.MoveTowards(transform.position, _wayPoint[_currentWaypoint].position, _speed*Time.deltaTime);
+        Move();
     }
 
+    private void Move()
+    {
+        if (transform.position == _wayPoint[_currentWaypoint].position)
+        {
+            _currentWaypoint = (_currentWaypoint + 1) % _wayPoint.Length;
+        }
+
+        MovementUtils.MoveToTarget(transform, _wayPoint[_currentWaypoint].position, _speed);
+    }
 }

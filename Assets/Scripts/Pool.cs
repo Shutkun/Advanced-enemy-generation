@@ -3,15 +3,15 @@ using System.Collections.Generic;
 
 public class Pool<Prefab>
 {
-    private readonly Action<Prefab> _getAction;
-    private readonly Action<Prefab> _returnAction;
+    private readonly Action<Prefab> _got;
+    private readonly Action<Prefab> _returned;
 
     private Dictionary<string, Queue<Prefab>> _pools = new Dictionary<string, Queue<Prefab>>();
 
-    public Pool(Action<Prefab> getAction, Action<Prefab> returnAction)
+    public Pool(Action<Prefab> got, Action<Prefab> returned)
     {
-        _getAction = getAction;
-        _returnAction = returnAction;
+        _got = got;
+        _returned = returned;
     }
 
     public Prefab Get(string prefabName)
@@ -23,7 +23,7 @@ public class Pool<Prefab>
         else
         {
             Prefab item = _pools[prefabName].Dequeue();
-            _getAction(item);
+            _got(item);
 
             return item;
         }
@@ -37,7 +37,7 @@ public class Pool<Prefab>
         }
         else
         {
-            _returnAction(item);
+            _returned(item);
             _pools[prefabName].Enqueue(item);
         }
     }

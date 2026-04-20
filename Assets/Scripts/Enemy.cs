@@ -1,13 +1,13 @@
 using System;
 using UnityEngine;
 
-public abstract class Prefab : MonoBehaviour
+public abstract class Enemy : MonoBehaviour
 {
     [SerializeField] private float _speed;
 
     private Transform _target;
 
-    public event Action<Prefab> LifeIsEnd;
+    public event Action<Enemy> Encountered;
 
     private void Update()
     {
@@ -16,15 +16,15 @@ public abstract class Prefab : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.TryGetComponent(out Target target))
+        if (other.TryGetComponent(out TargetMove target) || other.TryGetComponent(out DeadZone deadZone))
         {
-            LifeIsEnd?.Invoke(this);
+            Encountered?.Invoke(this);
         }
     }
 
     public virtual void Move()
     {
-        transform.position = Vector3.MoveTowards(transform.position, _target.position, _speed * Time.deltaTime);
+        MovementUtils.MoveToTarget(transform, _target.position, _speed);
     }
 
     public virtual void SetTarget(Transform target)

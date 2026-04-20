@@ -267,7 +267,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _prefab: {fileID: -6800161361346657121, guid: 4068203cbbd5d1a4d9430d72d5beda1d, type: 3}
-  _target: {fileID: 308387990}
+  <TargetPosition>k__BackingField: {fileID: 308387990}
 --- !u!1 &229829730
 GameObject:
   m_ObjectHideFlags: 0
@@ -1093,9 +1093,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _spawnPoints:
-  - {fileID: 1086060895}
-  - {fileID: 2102913438}
-  - {fileID: 121813141}
+  - {fileID: 1086060896}
+  - {fileID: 2102913439}
+  - {fileID: 121813142}
 --- !u!1 &886691549
 GameObject:
   m_ObjectHideFlags: 0
@@ -1330,7 +1330,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _prefab: {fileID: -1027518303290986398, guid: 0fa9569a1e17f404ea922dfc3d3a3ce6, type: 3}
-  _target: {fileID: 323039552}
+  <TargetPosition>k__BackingField: {fileID: 323039552}
 --- !u!1 &1190973811
 GameObject:
   m_ObjectHideFlags: 0
@@ -1824,7 +1824,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _prefab: {fileID: 262907824938718132, guid: c01623d98b331c6499f4e3e26f039e8c, type: 3}
-  _target: {fileID: 600600770}
+  <TargetPosition>k__BackingField: {fileID: 600600770}
 --- !u!1 &2143096373
 GameObject:
   m_ObjectHideFlags: 0
