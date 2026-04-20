@@ -29,11 +29,10 @@ public class Spawner : MonoBehaviour
     {
         for (int i = 0; i < _spawnPoints.Length; i++)
         {
-            if(_spawnPoints[i].TryGetComponent<SpawnPoint>(out SpawnPoint component))
+            if (_spawnPoints[i].TryGetComponent(out SpawnPoint component))
             {
                 Enemy tempPrefab = component.Prefab;
                 string prefabName = tempPrefab.name;
-
                 Enemy prefab = _prefabPool.Get(prefabName);
 
                 if (prefab == null)
@@ -46,20 +45,31 @@ public class Spawner : MonoBehaviour
                 prefab.Encountered += ReturnPrefabInPool;
                 prefab.SetTarget(GetTargetPosition(i));
             }
+            else
+            {
+                Debug.Log($"Spawn point #{i} hasn't component SpawnPoint");
+            }
         }
     }
 
     private Transform GetTargetPosition(int number)
     {
-        _spawnPoints[number].TryGetComponent<SpawnPoint>(out SpawnPoint component);
+        if (_spawnPoints[number].TryGetComponent(out SpawnPoint component))
+        {
+            return component.TargetPosition;
+        }
+        else
+        {
+            Debug.Log("Target hasn't component SpawnPoint");
+            return default;
+        }
 
-        return component.TargetPosition;
     }
 
-    private void TurnOffPrefab(Enemy capsule)
+    private void TurnOffPrefab(Enemy prefab)
     {
-        capsule.Encountered -= ReturnPrefabInPool;
-        capsule.gameObject.SetActive(false);
+        prefab.Encountered -= ReturnPrefabInPool;
+        prefab.gameObject.SetActive(false);
     }
 
     private IEnumerator SpawnWithDelay()
@@ -75,10 +85,10 @@ public class Spawner : MonoBehaviour
 
     private void ReturnPrefabInPool(Enemy prefab)
     {
-        string prefabName = prefab.name.Replace("(Clone)", "").Trim(); 
-        TurnOffPrefab(prefab);
+        string prefabName = prefab.name.Replace("(Clone)", "").Trim();
         _prefabPool.Return(prefab, prefabName);
     }
 
-    private void SetActivePrefab(Enemy prefab) => prefab.gameObject.SetActive(true);
+    private void SetActivePrefab(Enemy prefab) =>
+        prefab.gameObject.SetActive(true);
 }

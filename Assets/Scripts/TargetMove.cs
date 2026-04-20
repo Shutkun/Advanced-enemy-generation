@@ -16,7 +16,7 @@ public class TargetMove : MonoBehaviour
     {
         if (transform.position == _wayPoint[_currentWaypoint].position)
         {
-            _currentWaypoint = (_currentWaypoint + 1) % _wayPoint.Length;
+            _currentWaypoint = ++_currentWaypoint % _wayPoint.Length;
         }
 
         MovementUtils.MoveToTarget(transform, _wayPoint[_currentWaypoint].position, _speed);

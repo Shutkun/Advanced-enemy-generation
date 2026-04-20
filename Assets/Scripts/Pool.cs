@@ -38,8 +38,9 @@ public class Pool<Prefab>
         else
         {
             _returned(item);
-            _pools[prefabName].Enqueue(item);
         }
+
+        _pools[prefabName].Enqueue(item);
     }
 
 }
